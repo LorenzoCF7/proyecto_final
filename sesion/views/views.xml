@@ -1,0 +1,97 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="sesion.list">
+      <field name="name">sesion list</field>
+      <field name="model">sesion.sesion</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="fecha_inicio"/>
+          <field name="duracion"/>
+          <field name="num_asientos"/>
+          <field name="profesor_id"/>
+          <field name="ocupacion_percentage" widget="progressbar" decoration-success="ocupacion_percentage &lt; 80" decoration-warning="ocupacion_percentage &gt;= 80 and ocupacion_percentage &lt; 100" decoration-danger="ocupacion_percentage &gt;= 100"/>
+        </list>
+      </field>
+    </record>
+
+        <record id="sesion_sesion_form_view" model="ir.ui.view">
+        <field name="name">sesion.sesion.form</field>
+        <field name="model">sesion.sesion</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="fecha_inicio" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="profesor_id" required="1"/>
+                            <field name="fecha_inicio"/>
+                            <field name="duracion"/>
+                            <field name="num_asientos"/>
+                        </group>
+                        <group>
+                            <field name="curso_id"/>
+                            <field name="clase_id"/>
+                            <field name="ocupacion_percentage" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <separator string="Alumnos Inscritos"/>
+                    <field name="alumnos_inscritos" widget="many2many_tags" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Calendario  -->
+    <record id="sesion_sesion_calendar_view" model="ir.ui.view">
+      <field name="name">sesion.sesion.calendar</field>
+      <field name="model">sesion.sesion</field>
+      <field name="arch" type="xml">
+        <calendar string="Sesiones Programadas"
+                  date_start="fecha_inicio"
+                  date_stop="fecha_fin"
+                  color="curso_id"
+                  event_open_popup="true"
+                  quick_create="false">
+          <field name="nombre"/>
+          <field name="profesor_id" widget="many2one_avatar"/>
+          <field name="curso_id"/>
+          <field name="clase_id"/>
+          <field name="duracion" widget="float_time"/>
+          <field name="ocupacion_percentage" widget="progressbar"/>
+        </calendar>
+      </field>
+    </record>
+
+    <!-- Kanban -->
+    <record id="sesion_sesion_kanban_view" model="ir.ui.view">
+      <field name="name">sesion.sesion.kanban</field>
+      <field name="model">sesion.sesion</field>
+      <field name="arch" type="xml">
+        <kanban default_group_by="curso_id" class="o_kanban_small_column" quick_create="false" group_create="false">
+          <field name="color"/>
+          <field name="curso_id"/>
+          <field name="profesor_id"/>
+          <field name="fecha_inicio"/>
+          <field name="duracion"/>
+          <field name="num_asientos"/>
+          <field name="ocupacion_percentage"/>
+          <field name="nombre"/>
+        </kanban>
+      </field>
+    </record>
+
+    <!-- Action para Sesion -->
+    <record id="action_sesion_sesion" model="ir.actions.act_window">
+      <field name="name">Sesiones</field>
+      <field name="res_model">sesion.sesion</field>
+      <field name="view_mode">list,calendar,kanban,form</field>
+    </record>
+    <menuitem id="menu_sesion_root" name="Sesiones"/>
+    <menuitem id="menu_sesion_sesion" name="Sesiones" parent="menu_sesion_root" action="action_sesion_sesion"/>
+  </data>
+</odoo>

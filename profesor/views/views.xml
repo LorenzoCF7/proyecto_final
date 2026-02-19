@@ -1,0 +1,43 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="profesor.list">
+      <field name="name">profesor list</field>
+      <field name="model">profesor.profesor</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="nombre"/>
+          <field name="titulacion"/>
+          <field name="cursos_id"/>
+        </list>
+      </field>
+    </record>
+
+        <!-- Form View para Profesor -->
+
+        <record id="profesor_profesor_form_view" model="ir.ui.view">
+        <field name="name">profesor.profesor.form</field>
+        <field name="model">profesor.profesor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="nombre"/>
+                        <field name="titulacion"/>
+                        <field name="cursos_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action para Profesor -->
+    <record id="action_profesor_profesor" model="ir.actions.act_window">
+      <field name="name">Profesor</field>
+      <field name="res_model">profesor.profesor</field>
+      <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_profesor_root" name="Profesor"/>
+    <menuitem id="menu_profesor_profesor" name="Profesor" parent="menu_profesor_root" action="action_profesor_profesor"/>
+  </data>
+</odoo>

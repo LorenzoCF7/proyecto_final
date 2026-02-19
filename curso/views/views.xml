@@ -1,0 +1,62 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="curso.list">
+      <field name="name">curso list</field>
+      <field name="model">curso.curso</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="titulo"/>
+          <field name="descripcion"/>
+          <field name="nivel"/>
+          <field name="precio"/>
+        </list>
+      </field>
+    </record>
+
+        <!-- Form View para Curso -->
+
+        <record id="curso_curso_form_view" model="ir.ui.view">
+        <field name="name">curso.curso.form</field>
+        <field name="model">curso.curso</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="titulo"/>
+                        <field name="descripcion"/>
+                        <field name="nivel"/>
+                        <field name="precio"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quick Create Form View para Curso -->
+    <record id="curso_curso_quick_create_form_view" model="ir.ui.view">
+        <field name="name">curso.curso.quick.create.form</field>
+        <field name="model">curso.curso</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="titulo" required="1" placeholder="Nombre del curso..."/>
+                    <field name="nivel" required="1"/>
+                    <field name="precio" required="1" placeholder="Precio del curso"/>
+                    <field name="descripcion" placeholder="Descripción opcional"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action para Curso -->
+    <record id="action_curso_curso" model="ir.actions.act_window">
+      <field name="name">Curso</field>
+      <field name="res_model">curso.curso</field>
+      <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_curso_root" name="Curso"/>
+    <menuitem id="menu_curso_curso" name="Curso" parent="menu_curso_root" action="action_curso_curso"/>
+  </data>
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <!-- List View para Matrícula -->
+    <record model="ir.ui.view" id="matricula_list_view">
+      <field name="name">matricula list</field>
+      <field name="model">matricula.matricula</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="alumno_id"/>
+          <field name="sesion_id"/>
+          <field name="sesion_fecha"/>
+          <field name="sesion_profesor"/>
+          <field name="fecha_inscripcion"/>
+          <field name="state" decoration-info="state=='borrador'" decoration-success="state=='confirmada'" decoration-danger="state=='pagada'"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- Form View para Matrícula -->
+    <record id="matricula_matricula_form_view" model="ir.ui.view">
+      <field name="name">matricula.matricula.form</field>
+      <field name="model">matricula.matricula</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="action_confirmar" type="object" string="Confirmar" class="btn-primary" invisible="state != 'borrador'"/>
+            <button name="action_pagar" type="object" string="Marcar Pagada" class="btn-success" invisible="state != 'confirmada'"/>
+            <button name="action_borrador" type="object" string="Volver a Borrador" invisible="state == 'borrador'"/>
+            <field name="state" widget="statusbar" options="{'clickable': True}"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="alumno_id" readonly="state != 'borrador'"/>
+                <field name="sesion_id" readonly="state != 'borrador'"/>
+                <field name="sesion_fecha"/>
+                <field name="sesion_profesor"/>
+              </group>
+              <group>
+                <field name="fecha_inscripcion"/>
+                <field name="state"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!--                    VISTA KANBAN                              -->
+    <!-- ============================================================ -->
+    <record id="matricula_matricula_kanban_view" model="ir.ui.view">
+      <field name="name">matricula.matricula.kanban</field>
+      <field name="model">matricula.matricula</field>
+      <field name="arch" type="xml">
+        <kanban default_group_by="state" class="o_kanban_small_column" on_create="quick_create" quick_create_view="matricula.matricula_matricula_form_view">
+          <field name="state"/>
+          <field name="alumno_id"/>
+          <field name="sesion_id"/>
+          <field name="fecha_inscripcion"/>
+          <field name="sesion_fecha"/>
+          <field name="sesion_profesor"/>
+          <progressbar field="state"
+                       colors='{"borrador": "muted", "confirmada": "warning", "pagada": "success"}'/>
+          <templates>
+            <t t-name="card">
+              <div class="o_kanban_card_header">
+                <strong>
+                  <field name="alumno_id"/>
+                </strong>
+              </div>
+              <div class="o_kanban_card_content mt-2">
+                <div class="row">
+                  <div class="col-5">
+                    <span class="text-muted fw-bold">Sesión:</span>
+                  </div>
+                  <div class="col-7">
+                    <field name="sesion_id"/>
+                  </div>
+                </div>
+                <div class="row mt-1">
+                  <div class="col-5">
+                    <span class="text-muted fw-bold">Fecha:</span>
+                  </div>
+                  <div class="col-7">
+                    <field name="sesion_fecha" widget="date"/>
+                  </div>
+                </div>
+                <div class="row mt-1">
+                  <div class="col-5">
+                    <span class="text-muted fw-bold">Profesor:</span>
+                  </div>
+                  <div class="col-7">
+                    <field name="sesion_profesor"/>
+                  </div>
+                </div>
+                <div class="row mt-1">
+                  <div class="col-5">
+                    <span class="text-muted fw-bold">Inscripción:</span>
+                  </div>
+                  <div class="col-7">
+                    <field name="fecha_inscripcion"/>
+                  </div>
+                </div>
+              </div>
+              <div class="o_kanban_card_footer mt-2">
+                <field name="state" widget="label_selection" options="{'classes': {'borrador': 'default', 'confirmada': 'warning', 'pagada': 'success'}}"/>
+              </div>
+            </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!--                    VISTA CALENDARIO                          -->
+    <!-- ============================================================ -->
+    <record id="matricula_matricula_calendar_view" model="ir.ui.view">
+      <field name="name">matricula.matricula.calendar</field>
+      <field name="model">matricula.matricula</field>
+      <field name="arch" type="xml">
+        <calendar string="Matrículas" date_start="fecha_inscripcion" color="state" event_open_popup="true" quick_create="false">
+          <field name="alumno_id"/>
+          <field name="sesion_id"/>
+          <field name="state"/>
+        </calendar>
+      </field>
+    </record>
+
+    <!-- Action para Matrícula -->
+    <record id="action_matricula_matricula" model="ir.actions.act_window">
+      <field name="name">Matrículas</field>
+      <field name="res_model">matricula.matricula</field>
+      <field name="view_mode">kanban,list,calendar,form</field>
+    </record>
+
+    <menuitem id="menu_matricula_root" name="Matrículas"/>
+    <menuitem id="menu_matricula_matricula" name="Matrículas" parent="menu_matricula_root" action="action_matricula_matricula"/>
+
+  </data>
+</odoo>

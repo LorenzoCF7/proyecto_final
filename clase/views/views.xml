@@ -1,0 +1,44 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="clase.list">
+      <field name="name">clase list</field>
+      <field name="model">clase.clase</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="nombre"/>
+          <field name="horario"/>
+          <field name="alumnos_id"/>
+        </list>
+      </field>
+    </record>
+
+        <!-- Form View para clase -->
+
+        <record id="clase_clase_form_view" model="ir.ui.view">
+        <field name="name">clase.clase.form</field>
+        <field name="model">clase.clase</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <field name="nombre"/>
+                      <field name="horario"/>
+                    </group>
+                    <separator string="Alumnos"/>
+                    <field name="alumnos_id" widget="many2many_tags"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action para Clase -->
+    <record id="action_clase_clase" model="ir.actions.act_window">
+      <field name="name">Clase</field>
+      <field name="res_model">clase.clase</field>
+      <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_clase_root" name="Clase"/>
+    <menuitem id="menu_clase_clase" name="Clase" parent="menu_clase_root" action="action_clase_clase"/>
+  </data>
+</odoo>

@@ -1,0 +1,45 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="facturacion.list">
+      <field name="name">facturacion list</field>
+      <field name="model">facturacion.facturacion</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="cantidad"/>
+          <field name="fecha_pago"/>
+          <field name="concepto"/>
+          <field name="alumno_id"/>
+        </list>
+      </field>
+    </record>
+
+        <!-- Form View para Facturacion -->
+
+        <record id="facturacion_facturacion_form_view" model="ir.ui.view">
+        <field name="name">facturacion.facturacion.form</field>
+        <field name="model">facturacion.facturacion</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="cantidad"/>
+                        <field name="fecha_pago"/>
+                        <field name="concepto"/>
+                        <field name="alumno_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action para Facturacion -->
+    <record id="action_facturacion_facturacion" model="ir.actions.act_window">
+      <field name="name">Facturacion</field>
+      <field name="res_model">facturacion.facturacion</field>
+      <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_facturacion_root" name="Facturacion"/>
+    <menuitem id="menu_facturacion_facturacion" name="Facturacion" parent="menu_facturacion_root" action="action_facturacion_facturacion"/>
+  </data>
+</odoo>
